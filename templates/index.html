@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ app_title }} — AI Education &amp; Learning Tutor</title>
+  <meta
+    name="description"
+    content="LuminaLearn is an intelligent AI tutor specializing in Education & Learning. Ask questions across math, science, coding, history, literature, and study skills."
+  />
+
+  <!-- Google Fonts: Editorial Academic Serif + Modern Sans + Monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}" />
+</head>
+<body>
+  <!-- Accessible skip link -->
+  <a class="skip-link" href="#tutor">Skip to AI Tutor</a>
+
+  <!-- ============================================================
+       Navigation Bar
+       ============================================================ -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand" aria-label="LuminaLearn Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="#1F6E6C" />
+            <path d="M9 12.5C12.2 11.4 15.5 11.8 18 13.8V26C15.5 24 12.2 23.6 9 24.7V12.5Z" fill="#FAF8F4" />
+            <path d="M27 12.5C23.8 11.4 20.5 11.8 18 13.8V26C20.5 24 23.8 23.6 27 24.7V12.5Z" fill="#E6F2F1" />
+            <path d="M18 7.5L19.1 10.1L21.7 11.2L19.1 12.3L18 14.9L16.9 12.3L14.3 11.2L16.9 10.1L18 7.5Z" fill="#F2B84B" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">LuminaLearn</span>
+          <span class="brand-tag">AI Study Tutor</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#tutor">AI Tutor</a>
+        <a href="#features">Study Approach</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="status-pill" id="navStatusPill" title="Domain status">
+          <span class="status-dot {{ 'is-online' if api_configured else 'is-setup' }}" id="tutorStatusDot"></span>
+          <span id="tutorStatusText">{{ 'Tutor Online' if api_configured else 'Setup Required' }}</span>
+        </span>
+        <a href="#tutor" class="btn btn-primary btn-sm">Start Learning</a>
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="#home">Home</a>
+      <a href="#subjects">Subjects</a>
+      <a href="#tutor">AI Tutor</a>
+      <a href="#features">Study Approach</a>
+      <a href="#tutor" class="btn btn-primary btn-block">Start Learning</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================
+         Hero Section
+         ============================================================ -->
+    <section class="hero" id="home">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3L2 8l10 5 10-5-10-5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M6 10.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-5.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span>24/7 Education &amp; Learning Companion</span>
+          </div>
+
+          <h1 class="hero-title">
+            Understand any concept with <span class="highlight">calm, clear</span> guidance.
+          </h1>
+
+          <p class="hero-subtitle">
+            LuminaLearn turns complex topics into beginner-friendly explanations, worked
+            step-by-step solutions, and quick practice quizzes—focused exclusively on
+            education and lifelong learning.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#tutor" class="btn btn-primary btn-lg">
+              <span>Ask the AI Tutor</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#subjects" class="btn btn-secondary btn-lg">Explore Subjects</a>
+          </div>
+
+          <div class="hero-stats" aria-label="Platform highlights">
+            <div class="stat-item">
+              <strong>6+</strong>
+              <span>Core Subject Areas</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong>3 Modes</strong>
+              <span>Beginner · Steps · Quiz</span>
+            </div>
+            <div class="stat-divider" aria-hidden="true"></div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Education Focused</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Custom Education SVG Illustration -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-stage">
+            <div class="visual-halo"></div>
+
+            <!-- Floating concept chips -->
+            <div class="float-card float-card-1">
+              <span class="fc-dot dot-teal"></span>
+              <span class="mono">a² + b² = c²</span>
+            </div>
+            <div class="float-card float-card-2">
+              <span class="fc-dot dot-amber"></span>
+              <span>Active Recall</span>
+            </div>
+            <div class="float-card float-card-3">
+              <span class="fc-dot dot-navy"></span>
+              <span class="mono">O(log n)</span>
+            </div>
+
+            <!-- Main Academic Illustration -->
+            <svg class="hero-svg" viewBox="0 0 460 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Desk surface shadow -->
+              <ellipse cx="230" cy="348" rx="166" ry="20" fill="#1B2A4A" fill-opacity="0.08" />
+
+              <!-- Back notebook card -->
+              <rect x="86" y="66" width="288" height="218" rx="22" fill="#FFFFFF" stroke="#E5DEC9" stroke-width="2" />
+              <rect x="86" y="66" width="288" height="44" rx="22" fill="#1B2A4A" />
+              <rect x="86" y="92" width="288" height="18" fill="#1B2A4A" />
+              <circle cx="112" cy="88" r="5" fill="#F2B84B" />
+              <circle cx="130" cy="88" r="5" fill="#5CB3AE" />
+              <circle cx="148" cy="88" r="5" fill="#E6E1D5" fill-opacity="0.5" />
+              <text x="176" y="93" fill="#FAF8F4" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Study Session</text>
+
+              <!-- Notebook ruled lines + diagram -->
+              <rect x="114" y="132" width="112" height="12" rx="6" fill="#E6F2F1" />
+              <rect x="114" y="156" width="144" height="8" rx="4" fill="#EFEAE0" />
+              <rect x="114" y="174" width="128" height="8" rx="4" fill="#EFEAE0" />
+              <rect x="114" y="192" width="138" height="8" rx="4" fill="#EFEAE0" />
+
+              <!-- Mini bar chart representing learning progress -->
+              <rect x="280" y="132" width="66" height="72" rx="10" fill="#FAF8F4" stroke="#E7E1D6" />
+              <rect x="292" y="172" width="10" height="22" rx="3" fill="#CBE3E1" />
+              <rect x="308" y="158" width="10" height="36" rx="3" fill="#5AA39F" />
+              <rect x="324" y="144" width="10" height="50" rx="3" fill="#D98A2B" />
+
+              <!-- Progress pill inside notebook -->
+              <rect x="114" y="220" width="232" height="38" rx="12" fill="#F4F9F8" stroke="#D1E6E4" />
+              <circle cx="136" cy="239" r="10" fill="#1F6E6C" />
+              <path d="M132 239l2.8 2.8L140.5 236" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="156" y="232" width="118" height="6" rx="3" fill="#1B2A4A" fill-opacity="0.75" />
+              <rect x="156" y="243" width="84" height="5" rx="2.5" fill="#1F6E6C" fill-opacity="0.45" />
+
+              <!-- Stack of Books -->
+              <!-- Bottom Book (Navy) -->
+              <rect x="112" y="302" width="236" height="36" rx="8" fill="#1B2A4A" />
+              <rect x="128" y="308" width="204" height="24" rx="4" fill="#FAF8F4" />
+              <rect x="128" y="314" width="204" height="2" fill="#E5DEC9" />
+              <rect x="128" y="321" width="204" height="2" fill="#E5DEC9" />
+              <rect x="112" y="302" width="18" height="36" rx="6" fill="#2A3E68" />
+              <rect x="174" y="302" width="12" height="36" fill="#D98A2B" />
+
+              <!-- Middle Book (Teal) -->
+              <rect x="134" y="268" width="192" height="34" rx="8" fill="#1F6E6C" />
+              <rect x="148" y="274" width="164" height="22" rx="4" fill="#FAF8F4" />
+              <rect x="148" y="280" width="164" height="2" fill="#DFECEB" />
+              <rect x="148" y="287" width="164" height="2" fill="#DFECEB" />
+              <rect x="134" y="268" width="16" height="34" rx="6" fill="#288785" />
+              <rect x="272" y="268" width="10" height="34" fill="#F2B84B" />
+
+              <!-- Open Book resting atop with graduation cap accent -->
+              <g transform="translate(152 248)">
+                <path d="M2 14C28 6 54 8 78 20V24H2V14Z" fill="#D98A2B" />
+                <path d="M154 14C128 6 102 8 78 20V24H154V14Z" fill="#C47920" />
+              </g>
+
+              <!-- Graduation Cap floating subtly top-right -->
+              <g transform="translate(328 24) rotate(8)">
+                <polygon points="48,14 96,34 48,54 0,34" fill="#1B2A4A" />
+                <polygon points="48,19 84,34 48,49 12,34" fill="#263A63" />
+                <path d="M22 44v18c0 6 11.6 11 26 11s26-5 26-11V44l-26 10-26-10z" fill="#16233E" />
+                <path d="M78 36v26" stroke="#F2B84B" stroke-width="3" stroke-linecap="round" />
+                <circle cx="78" cy="65" r="4.5" fill="#F2B84B" />
+                <circle cx="48" cy="34" r="3.5" fill="#F2B84B" />
+              </g>
+
+              <!-- Subtle sparkle accents -->
+              <path d="M62 126l3 9 9 3-9 3-3 9-3-9-9-3 9-3 3-9z" fill="#D98A2B" fill-opacity="0.8" />
+              <path d="M402 212l2.2 6.6 6.6 2.2-6.6 2.2-2.2 6.6-2.2-6.6-6.6-2.2 6.6-2.2 2.2-6.6z" fill="#1F6E6C" fill-opacity="0.7" />
+              <circle cx="70" cy="236" r="5" fill="#5AA39F" fill-opacity="0.55" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Interactive Subjects Strip
+         ============================================================ -->
+    <section class="subjects-section" id="subjects">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Pick a Starting Point</span>
+          <h2>Explore subjects to launch a guided conversation</h2>
+          <p>Select any card below to ask LuminaLearn a starter question right in the tutor workspace.</p>
+        </div>
+
+        <div class="subjects-grid">
+          <button
+            type="button"
+            class="subject-card"
+            data-prompt="Explain quadratic equations in a beginner-friendly way with a simple real-world example."
+          >
+            <span class="subject-icon icon-teal" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 19L10 5l4 10 2-4 4 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="19" cy="6" r="2" fill="currentColor" />
+              </svg>
+            </span>
+            <h3>Mathematics</h3>
+            <p>Algebra, calculus, geometry, statistics, and step-by-step proofs.</p>
+          </button>
+
+          <button
+            type="button"
+            class="subject-card"
+            data-prompt="How does photosynthesis work? Break it down into easy steps for a beginner."
+          >
+            <span class="subject-icon icon-emerald" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M9 3h6M10 3v5.5L5.2 17.6A2 2 0 007 20.5h10a2 2 0 001.8-2.9L14 8.5V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M8 15h8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>Science &amp; Physics</h3>
+            <p>Biology, chemistry, physics, and clear everyday analogies.</p>
+          </button>
+
+          <button
+            type="button"
+            class="subject-card"
+            data-prompt="Teach me the difference between a list and a dictionary in Python using simple examples."
+          >
+            <span class="subject-icon icon-navy" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 5l-3 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Computer Science</h3>
+            <p>Programming fundamentals, algorithms, databases, and web basics.</p>
+          </button>
+
+          <button
+            type="button"
+            class="subject-card"
+            data-prompt="What were the main causes of the Industrial Revolution and why did it begin in Britain?"
+          >
+            <span class="subject-icon icon-amber" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M3 20h18M5 20V10M9 20V10M15 20V10M19 20V10M12 4l9 6H3l9-6z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>History &amp; Civics</h3>
+            <p>Timelines, historical causes, primary sources, and world events.</p>
+          </button>
+
+          <button
+            type="button"
+            class="subject-card"
+            data-prompt="How can I write a strong thesis statement for an academic essay? Give me before-and-after examples."
+          >
+            <span class="subject-icon icon-rose" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 19.5A2.5 2.5 0 016.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Literature &amp; Writing</h3>
+            <p>Essay structure, grammar, literary analysis, and citation styles.</p>
+          </button>
+
+          <button
+            type="button"
+            class="subject-card"
+            data-prompt="Explain how active recall and spaced repetition work together, and give me a simple 7-day study plan."
+          >
+            <span class="subject-icon icon-indigo" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Study Skills &amp; Prep</h3>
+            <p>Active recall, spaced repetition, exam planning, and focus habits.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Main AI Tutor Chat Workspace
+         ============================================================ -->
+    <section class="tutor-section" id="tutor">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Interactive Workspace</span>
+          <h2>Chat with LuminaLearn Tutor</h2>
+          <p>Switch study modes, ask follow-up questions, copy explanations, and revisit your history anytime.</p>
+        </div>
+
+        {% if not api_configured %}
+        <div class="setup-banner" id="setupBanner" role="alert">
+          <div class="setup-banner-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="setup-banner-body">
+            <strong>OpenRouter API key needed:</strong> Open <code>.env</code> in the project folder, replace
+            <code>your_openrouter_api_key_here</code> with your key from OpenRouter, and restart the server.
+          </div>
+          <button type="button" class="banner-dismiss" id="dismissBannerBtn" aria-label="Dismiss notice">
+            &times;
+          </button>
+        </div>
+        {% endif %}
+
+        <div class="chat-shell">
+          <!-- Left Sidebar: Study Mode & Quick Prompts -->
+          <aside class="chat-sidebar" aria-label="Study controls">
+            <div class="sidebar-block">
+              <h3 class="sidebar-label">Study Mode</h3>
+              <div class="mode-group" id="studyModeGroup" role="radiogroup" aria-label="Choose tutoring style">
+                <button type="button" class="mode-btn is-active" data-mode="beginner" role="radio" aria-checked="true">
+                  <span class="mode-title">Beginner Friendly</span>
+                  <span class="mode-desc">Simple analogies &amp; plain English</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="step_by_step" role="radio" aria-checked="false">
+                  <span class="mode-title">Step-by-Step</span>
+                  <span class="mode-desc">Numbered reasoning &amp; examples</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="quiz" role="radio" aria-checked="false">
+                  <span class="mode-title">Quiz Me</span>
+                  <span class="mode-desc">Explanations + practice questions</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="sidebar-block">
+              <h3 class="sidebar-label">Suggested Questions</h3>
+              <div class="prompt-list">
+                <button type="button" class="prompt-chip" data-prompt="Explain Newton's three laws of motion using sports examples.">
+                  Newton's three laws of motion
+                </button>
+                <button type="button" class="prompt-chip" data-prompt="What is the Feynman Technique and how can I use it to prepare for exams?">
+                  How to use the Feynman Technique
+                </button>
+                <button type="button" class="prompt-chip" data-prompt="Give me a beginner-friendly explanation of Big O notation.">
+                  Understand Big O notation
+                </button>
+                <button type="button" class="prompt-chip" data-prompt="Compare mitosis and meiosis in a simple bullet list.">
+                  Mitosis vs. meiosis compared
+                </button>
+                <button type="button" class="prompt-chip" data-prompt="How do I stay consistent with studying when I only have 45 minutes a day?">
+                  45-minute daily study routine
+                </button>
+              </div>
+            </div>
+
+            <div class="sidebar-scope-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Dedicated exclusively to <strong>Education &amp; Learning</strong> topics. Off-topic queries are politely redirected.</span>
+            </div>
+          </aside>
+
+          <!-- Right Panel: Conversation Window -->
+          <div class="chat-panel">
+            <!-- Chat Header -->
+            <div class="chat-header">
+              <div class="chat-header-info">
+                <div class="avatar avatar-ai" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="12" fill="#1F6E6C" />
+                    <path d="M18 8L8 13l10 5 10-5-10-5z" fill="#FAF8F4" />
+                    <path d="M12 16v5.5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5V16l-6 3-6-3z" fill="#CBE3E1" />
+                    <path d="M26 14.5v7" stroke="#F2B84B" stroke-width="2.2" stroke-linecap="round" />
+                    <circle cx="26" cy="23.5" r="2" fill="#F2B84B" />
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="tutor-name">LuminaLearn Tutor</h3>
+                  <p class="tutor-meta">
+                    <span id="activeModeLabel">Beginner Friendly</span>
+                    <span class="meta-sep" aria-hidden="true">&bull;</span>
+                    <span id="messageCountBadge">1 message</span>
+                  </p>
+                </div>
+              </div>
+
+              <div class="chat-header-actions">
+                <button type="button" class="btn-ghost btn-clear" id="clearChatBtn" title="Clear conversation history">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Clear Chat</span>
+                </button>
+
+                <!-- Inline non-blocking confirmation -->
+                <div class="clear-confirm" id="clearConfirm" hidden>
+                  <span>Clear history?</span>
+                  <button type="button" class="confirm-yes" id="confirmClearBtn">Yes</button>
+                  <button type="button" class="confirm-no" id="cancelClearBtn">Cancel</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scrollable Message Area -->
+            <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Chat messages">
+              <!-- Messages are rendered by static/script.js -->
+            </div>
+
+            <!-- Typing Animation Indicator -->
+            <div class="typing-row" id="typingIndicator" hidden aria-live="polite">
+              <div class="avatar avatar-ai avatar-sm" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none">
+                  <rect width="36" height="36" rx="12" fill="#1F6E6C" />
+                  <path d="M18 8L8 13l10 5 10-5-10-5z" fill="#FAF8F4" />
+                  <path d="M12 16v5.5c0 2 2.7 3.5 6 3.5s6-1.5 6-3.5V16l-6 3-6-3z" fill="#CBE3E1" />
+                </svg>
+              </div>
+              <div class="typing-bubble">
+                <span class="typing-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </span>
+                <span class="typing-label">Thinking through a clear explanation...</span>
+              </div>
+            </div>
+
+            <!-- Error Banner (Shown cleanly if /chat fails) -->
+            <div class="error-banner" id="errorBanner" role="alert" hidden>
+              <span id="errorText">Something went wrong. Please try again.</span>
+              <div class="error-actions">
+                <button type="button" class="error-retry" id="retryBtn">Retry</button>
+                <button type="button" class="error-dismiss" id="dismissErrorBtn" aria-label="Dismiss error">&times;</button>
+              </div>
+            </div>
+
+            <!-- Message Composer -->
+            <form class="chat-composer" id="chatForm" novalidate>
+              <div class="composer-box">
+                <label for="chatInput" class="sr-only">Ask an education or learning question</label>
+                <textarea
+                  id="chatInput"
+                  rows="1"
+                  maxlength="2000"
+                  placeholder="Ask about math, science, coding, essays, or study strategies..."
+                  autocomplete="off"
+                ></textarea>
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+                  <svg class="send-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M22 2L11 13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span class="spinner" aria-hidden="true"></span>
+                  <span class="send-text">Send</span>
+                </button>
+              </div>
+              <div class="composer-footer">
+                <span class="composer-hint">Press <kbd>Enter</kbd> to send &middot; <kbd>Shift + Enter</kbd> for a new line</span>
+                <span class="char-count" id="charCount">0 / 2000</span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         Why LuminaLearn / Study Approach Section
+         ============================================================ -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">Designed for Real Learning</span>
+          <h2>Built like a thoughtful tutor, not a generic chat box</h2>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 2a7 7 0 00-4 12.74V17a1 1 0 001 1h6a1 1 0 001-1v-2.26A7 7 0 0012 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <h3>Adaptive Explanations</h3>
+            <p>Switch effortlessly between plain-English analogies, numbered step-by-step walkthroughs, and self-test quiz prompts.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Focused Study Guardrails</h3>
+            <p>Stay free of distractions. Off-topic requests receive a polite reminder so your session stays centered on learning.</p>
+          </article>
+
+          <article class="feature-card">
+            <span class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M13 2L3 14h7l-1 8 10-12h-7l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h3>Fast Async Architecture</h3>
+            <p>Powered by FastAPI, non-blocking async OpenRouter calls, secure <code>.env</code> configuration, and persistent local history.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       Footer
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand brand-light">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none">
+              <rect width="36" height="36" rx="10" fill="#2A8C89" />
+              <path d="M9 12.5C12.2 11.4 15.5 11.8 18 13.8V26C15.5 24 12.2 23.6 9 24.7V12.5Z" fill="#FAF8F4" />
+              <path d="M27 12.5C23.8 11.4 20.5 11.8 18 13.8V26C20.5 24 23.8 23.6 27 24.7V12.5Z" fill="#E6F2F1" />
+              <path d="M18 7.5L19.1 10.1L21.7 11.2L19.1 12.3L18 14.9L16.9 12.3L14.3 11.2L16.9 10.1L18 7.5Z" fill="#F2B84B" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">LuminaLearn</span>
+            <span class="brand-tag">Education &amp; Learning AI</span>
+          </span>
+        </a>
+        <p class="footer-desc">
+          A beginner-friendly AI study companion designed to spark curiosity, clarify hard
+          concepts, and build lasting academic confidence.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#subjects">Subjects</a></li>
+          <li><a href="#tutor">AI Tutor</a></li>
+          <li><a href="#features">Study Approach</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Learning Tracks</h4>
+        <ul>
+          <li><a href="#subjects">Mathematics &amp; Logic</a></li>
+          <li><a href="#subjects">Science &amp; Computing</a></li>
+          <li><a href="#subjects">History &amp; Literature</a></li>
+          <li><a href="#subjects">Exam &amp; Study Skills</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Powered By</h4>
+        <p class="footer-meta">
+          Built with FastAPI, async/await, and OpenRouter.<br />
+          Active model: <code>{{ model_name }}</code>
+        </p>
+        <p class="footer-note">Verify important academic facts with your textbook or instructor.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; 2026 LuminaLearn. Built for curious learners everywhere.</span>
+      <a href="/docs" target="_blank" rel="noopener">API Docs</a>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="{{ url_for('static', path='/script.js') }}" defer></script>
+</body>
+</html>
